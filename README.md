@@ -36,8 +36,12 @@ MSA (site data of 2026-10-29). SoupFold is our own run of this branch, following
 
 ## License
 
-The model code in `soupfold/models/` comes from Protenix, OpenDDE and esm, under Apache-2.0 and MIT
-([`NOTICE`](soupfold/models/NOTICE.md), [`LICENSES/`](LICENSES)). The checkpoint's parts, sources and changes, including the Biohub
-Acceptable Use Policy for ESMC-6B, are in its [`NOTICE.md`](https://huggingface.co/hyosoon0/soup-opendde-pack/blob/main/NOTICE.md). The
-rest of SoupFold follows these licenses. AlphaFold3 is not used. To cite, see the
-[main branch](https://github.com/hsjang0/soupfold#citation).
+The [MIT License](LICENSE) covers our original SoupFold contributions. You may use this OpenDDE, ESMFold2
+and Protenix configuration commercially under the terms of the components it uses. It uses no AlphaFold3 components.
+
+The bundled model code retains its upstream licenses. See the [model code notices](soupfold/models/NOTICE.md)
+and [license texts](LICENSES). For the weights, see the [checkpoint notice](https://huggingface.co/hyosoon0/soup-opendde-pack/blob/main/NOTICE.md)
+and the [model terms in the main README](https://github.com/hsjang0/soupfold/blob/main/README.md#license),
+including the [Biohub Acceptable Use Policy](https://biohub.org/acceptable-use-policy/) referenced by the ESM model cards.
+
+To cite SoupFold, see the [main branch](https://github.com/hsjang0/soupfold#citation).
