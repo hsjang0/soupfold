@@ -14,9 +14,9 @@
 </p>
 
 > [!TIP]
-> **Easiest way to run (license free):** the [`soup-opendde-pack`](https://github.com/hsjang0/soupfold/tree/soup-opendde-pack)
+> **Easiest way to run without AlphaFold3:** the [`soup-opendde-pack`](https://github.com/hsjang0/soupfold/tree/soup-opendde-pack)
 > branch needs one Python environment, one checkpoint and three commands, with no AlphaFold3 parameters to request. See
-> [below](#easiest-way-to-run-license-free).
+> [below](#easiest-way-to-run-without-alphafold3).
 
 ## Abstract
 
@@ -82,7 +82,7 @@ relative to the JSON file. `examples/9mnb/` is a ready-to-run antibody example f
   ...]}]
 ```
 
-## Easiest way to run (license free)
+## Easiest way to run without AlphaFold3
 
 The [`soup-opendde-pack`](https://github.com/hsjang0/soupfold/tree/soup-opendde-pack) branch runs SoupFold as one model, from
 one checkpoint in one Python environment, with OpenDDE as the anchor and ESMFold2 and Protenix as peers. No model has to be
@@ -94,8 +94,8 @@ uv venv --python 3.12 && uv pip install -e .
 .venv/bin/soupfold-pack --input examples/9mnb/9mnb.json
 ```
 
-License free here means no AlphaFold3 parameters to request and no AlphaFold3 terms. The bundled models stay under their own
-licenses (Apache-2.0 and MIT, plus the Biohub Acceptable Use Policy for ESMC-6B), listed with each part's source and changes in
+This configuration uses OpenDDE, ESMFold2 and Protenix. Their code and weights are covered by the
+[model terms below](#license). The checkpoint lists each part's source and changes in its
 [`NOTICE.md`](https://huggingface.co/hyosoon0/soup-opendde-pack/blob/main/NOTICE.md).
 
 Everything runs in one process and no representation is written to disk. For other anchors or peers, use the full pipeline
@@ -219,17 +219,20 @@ For AlphaFold3, apply `patches/tokamax_rocm.diff` inside `site-packages` with `p
 
 ## License
 
-The license of SoupFold fully follows the licenses of its anchor and peer models, listed below. Artifacts
-unique to SoupFold (code, transfer networks and example outputs) are also subject to these licenses.
-SoupFold with AlphaFold3 as a peer cannot run without the AlphaFold3 model parameters, so its use is fully
-bound by the AlphaFold3 terms.
+The [MIT License](LICENSE) covers our original SoupFold code, transfer networks and other artifacts to the extent
+we own the rights to them. You may use, modify and redistribute these contributions, including in a commercial service.
 
-| model | code | parameters |
+**Commercial use without AlphaFold3.** SoupFold adds no commercial-use restrictions to configurations using
+only ESMFold2, OpenDDE or Protenix as anchors and peers. Each third-party component remains subject to its own
+terms. AlphaFold3's terms do not extend to these configurations solely because SoupFold also supports AlphaFold3.
+For example outputs, follow the terms of the models that produced them and any accompanying notices.
+
+| Model | Code | Weights and applicable use terms for the versions used here |
 |---|---|---|
-| AlphaFold3 | [CC BY-NC-SA 4.0](https://github.com/google-deepmind/alphafold3/blob/main/LICENSE) | [AlphaFold 3 Model Parameters Terms of Use](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md) |
-| Protenix | [Apache-2.0](https://github.com/bytedance/Protenix/blob/main/LICENSE) | [Apache-2.0](https://github.com/bytedance/Protenix/blob/main/LICENSE) |
-| OpenDDE | [Apache-2.0](https://github.com/aurekaresearch/OpenDDE/blob/main/LICENSE) | [Apache-2.0](https://huggingface.co/aurekaresearch/OpenDDE) |
-| ESMFold2 | [MIT](https://github.com/Biohub/esm) | [MIT](https://huggingface.co/biohub/ESMFold2) (ESMFold2), [MIT](https://huggingface.co/biohub/ESMC-6B) and the [Biohub Acceptable Use Policy](https://biohub.org/acceptable-use-policy/) (ESMC-6B) |
+| AlphaFold3 | [CC BY-NC-SA 4.0](https://github.com/google-deepmind/alphafold3/blob/v3.0.1/LICENSE) | [Model Parameters Terms of Use](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md) and [Output Terms of Use](https://github.com/google-deepmind/alphafold3/blob/main/OUTPUT_TERMS_OF_USE.md) |
+| Protenix | [Apache-2.0](https://github.com/bytedance/Protenix/blob/v2.0.0/LICENSE) | [Apache-2.0 for model parameters](https://github.com/bytedance/Protenix/blob/v2.0.0/README.md#license) |
+| OpenDDE | [Apache-2.0](https://github.com/aurekaresearch/OpenDDE/blob/v1.1.0/LICENSE) | [Apache-2.0 for the pinned checkpoint](https://huggingface.co/aurekaresearch/OpenDDE/blob/eddd563ce96571f784012edd8f045181c8f8627d/README.md#license) |
+| ESMFold2 | [MIT](https://github.com/Biohub/esm/blob/v3.4.0/LICENSE.md) | [ESMFold2](https://huggingface.co/biohub/ESMFold2/blob/8fc3ff471022fdce52c77030685eb775de0c00a3/README.md) and [ESMC-6B](https://huggingface.co/biohub/ESMC-6B/blob/45b0fa5d7fb06faefbd5e3b89bdcef35d564e79a/README.md) list MIT and reference the [Biohub Acceptable Use Policy](https://biohub.org/acceptable-use-policy/). |
 
 AlphaFold3 is used for non-commercial research only, as a peer and never as an anchor. This work does not
 train a model similar to AlphaFold3. It trains only representation transfer networks, and none of them predicts
